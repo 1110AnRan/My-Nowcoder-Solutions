@@ -1,0 +1,20 @@
+#include <bits/stdc++.h>
+
+int main() {
+    std::ios::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
+    int n, m;
+    std::cin >> n >> m;
+    std::vector<int> a(n);
+    for (int i = 0; i < n; i++) {
+        std::cin >> a[i];
+    }
+
+    std::sort(a.begin(), a.end());
+    int ans = 0;
+    for (int i = 0; i < n - 1; i++) {
+        ans = std::max(ans, ((1 << m) - 1) ^ a[i] ^ a[i + 1]);
+    }
+    std::cout << ans << "\n";
+}
